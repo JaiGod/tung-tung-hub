@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TUNG TUNG HQ — The Unofficial Sahur Command Center</title>
+<meta name="description" content="Fan hub for Tung Tung Tung Sahur: lore, meme generator, soundboard, minigames and a community Hall of Fame.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="particles" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <button class="logo" id="logo" aria-label="Tung Tung HQ home">
+    <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span>TUNG<b>HQ</b></span>
+  </button>
+  <nav aria-label="Main">
+    <ul class="nav">
+      <li><a href="#home" class="plank">Home</a></li>
+      <li><a href="#lore" class="plank">Lore</a></li>
+      <li><a href="#memes" class="plank">Memes</a></li>
+      <li><a href="#sounds" class="plank">Sounds</a></li>
+      <li><a href="#games" class="plank">Games</a></li>
+      <li><a href="#community" class="plank">Community</a></li>
+    </ul>
+  </nav>
+  <div class="clock" aria-live="off" title="Time until the next 3:00 AM wake-up call">
+    <small>Next wake-up</small><strong id="countdown">--:--:--</strong>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HOME ================= -->
+<section class="view" id="view-home" data-view="home">
+  <div class="hero">
+    <div class="street" aria-hidden="true">
+      <div class="moon"></div>
+      <div class="lamp"><span class="glow"></span></div>
+      <div class="houses"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="hero-copy">
+      <p class="eyebrow">Est. 2025 · 3:00 AM sharp · No snooze button</p>
+      <h1 class="hero-title">
+        <span class="tung" data-i="0">TUNG</span>
+        <span class="tung" data-i="1">TUNG</span>
+        <span class="tung" data-i="2">TUNG</span>
+        <span class="sahur">SAHUR</span>
+      </h1>
+      <p class="lede">The internet's most dedicated alarm clock has a headquarters now. Lore, memes, a soundboard, minigames, and a Hall of Fame for people who knocked too hard.</p>
+      <div class="hero-actions">
+        <button class="knock-btn" id="bigKnock" aria-label="Play the Tung Tung Tung Sahur sound">
+          <span class="ring"></span><span class="ring r2"></span>
+          <span class="knock-label">KNOCK</span>
+        </button>
+        <div class="knock-stats">
+          <p><strong id="globalKnocks">0</strong> knocks delivered from this device</p>
+          <p class="muted" id="knockQuip">Press it. The neighbourhood is counting on you.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <article class="panel spotlight">
+      <h2 class="h-wood">Character Spotlight</h2>
+      <figure class="frame" id="spotFrame">
+        <img id="spotImg" src="assets/img/tung.webp" alt="Tung Tung Tung Sahur" hidden>
+        <label class="frame-empty" id="spotEmpty">
+          <span>Drop your Tung Tung image here</span>
+          <small>or add it as <code>assets/img/tung.webp</code></small>
+          <input type="file" accept="image/*" id="spotUpload">
+        </label>
+        <figcaption>Wanted poster, Kampung Edition</figcaption>
+      </figure>
+      <dl class="dossier">
+        <div><dt>Occupation</dt><dd>Professional waker-upper</dd></div>
+        <div><dt>Weapon</dt><dd>One (1) bat. Used for knocking. Mostly.</dd></div>
+        <div><dt>Shift</dt><dd>02:30 – 04:30, every night of the month</dd></div>
+        <div><dt>Weakness</dt><dd>People who were already awake</dd></div>
+        <div><dt>Catchphrase</dt><dd>You know the catchphrase.</dd></div>
+      </dl>
+    </article>
+
+    <article class="panel facts">
+      <h2 class="h-wood">Random Tung Fact</h2>
+      <blockquote class="fact-card" id="factText" aria-live="polite">Press the button. Learn something you can't unlearn.</blockquote>
+      <div class="fact-row">
+        <button class="plank solid" id="factBtn">New fact</button>
+        <span class="muted small" id="factCount">0 / 0 facts seen</span>
+      </div>
+      <h3 class="mini-h">Trending this week</h3>
+      <ol class="trend" id="trendList"></ol>
+    </article>
+  </div>
+</section>
+
+<!-- ================= LORE ================= -->
+<section class="view" id="view-lore" data-view="lore" hidden>
+  <header class="view-head">
+    <h2 class="h-wood big">The Tung Tung Timeline</h2>
+    <p>Where the meme came from (real) and where it went (absolutely not real). Tap a beat to read it.</p>
+  </header>
+  <div class="timeline" id="timeline" role="list"></div>
+  <article class="panel lore-detail" id="loreDetail" aria-live="polite"></article>
+</section>
+
+<!-- ================= MEMES ================= -->
+<section class="view" id="view-memes" data-view="memes" hidden>
+  <header class="view-head">
+    <h2 class="h-wood big">Meme Forge</h2>
+    <p>Pick a template or upload your own image, add captions, download. Classic impact-font rules apply.</p>
+  </header>
+  <div class="forge">
+    <div class="forge-canvas panel">
+      <canvas id="memeCanvas" width="800" height="800" aria-label="Meme preview"></canvas>
+    </div>
+    <form class="forge-controls panel" id="memeForm" onsubmit="return false">
+      <fieldset>
+        <legend>Template</legend>
+        <div class="tpl-row" id="tplRow"></div>
+        <label class="file-plank">Upload image<input type="file" accept="image/*" id="memeUpload"></label>
+      </fieldset>
+      <label>Top text <input id="topText" maxlength="80" value="ME: SETS 10 ALARMS"></label>
+      <label>Bottom text <input id="bottomText" maxlength="80" value="TUNG TUNG: I'M THE ALARM"></label>
+      <label>Text size <input type="range" id="textSize" min="28" max="96" value="58"></label>
+      <div class="fact-row">
+        <button type="button" class="plank" id="randomCaption">Random caption</button>
+        <button type="button" class="plank solid" id="downloadMeme">Download PNG</button>
+        <button type="button" class="plank" id="postMeme">Post to Top Memes</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ================= SOUNDS ================= -->
+<section class="view" id="view-sounds" data-view="sounds" hidden>
+  <header class="view-head">
+    <h2 class="h-wood big">The Kentongan Soundboard</h2>
+    <p>Every pad is a wooden-drum effect. Keys <kbd>1</kbd>–<kbd>9</kbd> work too. Hold <kbd>Shift</kbd> for chaos mode.</p>
+  </header>
+  <div class="pads" id="pads"></div>
+  <p class="muted small center">Want the real voice clip? Put your file at <code>assets/audio/tung.mp3</code> and the big KNOCK button will use it.</p>
+</section>
+
+<!-- ================= GAMES ================= -->
+<section class="view" id="view-games" data-view="games" hidden>
+  <header class="view-head">
+    <h2 class="h-wood big">Arcade at 3 AM</h2>
+    <div class="tabs" role="tablist" aria-label="Games">
+      <button role="tab" class="plank solid" aria-selected="true" data-tab="clicker">Clicker</button>
+      <button role="tab" class="plank" aria-selected="false" data-tab="rush">Wake-Up Rush</button>
+      <button role="tab" class="plank" aria-selected="false" data-tab="adventure">Adventure</button>
+      <button role="tab" class="plank" aria-selected="false" data-tab="trophies">Scores &amp; Trophies</button>
+    </div>
+  </header>
+
+  <div class="tabpanel" data-panel="clicker" role="tabpanel">
+    <div class="grid-2">
+      <div class="panel clicker">
+        <p class="big-num"><span id="ckCount">0</span><small>knocks</small></p>
+        <p class="muted" id="ckRate">0 per second</p>
+        <button class="door" id="ckDoor" aria-label="Knock on the door">
+          <span class="door-knob"></span><span class="door-sign">PLEASE<br>WAKE UP</span>
+        </button>
+        <p class="muted small" id="ckHouses">Houses woken: 0</p>
+      </div>
+      <div class="panel">
+        <h3 class="mini-h">Upgrades</h3>
+        <div class="shop" id="ckShop"></div>
+        <button class="plank" id="ckSave">Save score to board</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabpanel" data-panel="rush" role="tabpanel" hidden>
+    <div class="panel rush">
+      <p>A sleepy street, 30 seconds, one stick. Hit <kbd>Space</kbd> or tap <b>KNOCK</b> when the marker is in the gold zone. Perfect hits wake the whole house.</p>
+      <div class="rush-hud"><span>Score <b id="rsScore">0</b></span><span>Combo <b id="rsCombo">x1</b></span><span>Time <b id="rsTime">30</b></span></div>
+      <div class="rush-bar" id="rsBar"><div class="zone" id="rsZone"></div><div class="marker" id="rsMarker"></div></div>
+      <p class="rush-msg" id="rsMsg" aria-live="polite">Ready when you are.</p>
+      <div class="fact-row center"><button class="plank solid" id="rsStart">Start shift</button><button class="plank" id="rsKnock">KNOCK</button></div>
+    </div>
+  </div>
+
+  <div class="tabpanel" data-panel="adventure" role="tabpanel" hidden>
+    <div class="panel adventure">
+      <p class="adv-tag" id="advTag">Chapter 1</p>
+      <p class="adv-text" id="advText" aria-live="polite"></p>
+      <div class="adv-choices" id="advChoices"></div>
+      <p class="muted small">Endings found: <b id="advEndings">0</b> / <span id="advTotal">0</span></p>
+    </div>
+  </div>
+
+  <div class="tabpanel" data-panel="trophies" role="tabpanel" hidden>
+    <div class="grid-2">
+      <div class="panel"><h3 class="mini-h">Scoreboards (this device)</h3><div id="boards"></div></div>
+      <div class="panel"><h3 class="mini-h">Achievements</h3><ul class="trophies" id="trophyList"></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMMUNITY ================= -->
+<section class="view" id="view-community" data-view="community" hidden>
+  <header class="view-head">
+    <h2 class="h-wood big">The Village Square</h2>
+    <p>Vote on memes, pin fan art, share clips. Everything here is saved in your browser, so it's your own personal village.</p>
+  </header>
+  <div class="grid-2">
+    <div class="panel">
+      <h3 class="mini-h">Top Memes · vote with a knock</h3>
+      <ul class="memes" id="memeBoard"></ul>
+    </div>
+    <div class="panel">
+      <h3 class="mini-h">Hall of Fame</h3>
+      <ol class="hof" id="hof"></ol>
+      <h3 class="mini-h">Video submissions</h3>
+      <form class="vid-form" id="vidForm">
+        <input id="vidTitle" placeholder="Title (e.g. My cat vs 3 AM)" required maxlength="60" aria-label="Video title">
+        <input id="vidUrl" type="url" placeholder="https://youtube.com/..." required aria-label="Video link">
+        <button class="plank solid">Submit</button>
+      </form>
+      <ul class="vids" id="vidList"></ul>
+    </div>
+  </div>
+  <div class="panel">
+    <h3 class="mini-h">Fan Art Wall</h3>
+    <label class="file-plank">Pin your art<input type="file" accept="image/*" id="artUpload"></label>
+    <div class="art-wall" id="artWall"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p>Fan-made tribute. Not affiliated with any creator of the meme. Sahur is the pre-dawn meal of Ramadan, and the drummers who wake people for it are real heroes.</p>
+  <p class="muted small">Psst. Try typing <em>sahur</em>. Or not. We're not your alarm clock. (We are.)</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="egg" id="egg" hidden><div class="egg-inner"><p id="eggText"></p><button class="plank solid" id="eggClose">Go back to sleep</button></div></div>
+
+<script src="js/content.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
+<script src="js/memes.js"></script>
+<script src="js/games.js"></script>
+<script src="js/community.js"></script>
+</body>
+</html>
